@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+}
+/* Arial stretched to Geist's measurements, so text does not jump when Geist arrives. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+
+@theme {
+  --font-sans: "Geist", "Geist Fallback", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-paper: light-dark(#f7f8f8, #0f1214);
+  --color-surface: light-dark(#ffffff, #171c1f);
+  --color-ink: light-dark(#14181b, #e8ebed);
+  --color-muted: light-dark(#525b62, #a5aeb5);
+  --color-line: light-dark(#d3d9dc, #2d353a);
+  --color-accent: light-dark(#1f4fd8, #8fb0ff);
+  --color-on-accent: light-dark(#ffffff, #0f1214);
+  --color-ok: light-dark(#17693a, #7fd6a0);
+  --color-warn: light-dark(#855000, #f0be6b);
+  --color-bad: light-dark(#b3261e, #ff9a92);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-paper font-sans text-[1.0625rem] leading-[1.6] text-ink lg:text-lg lg:leading-[1.6];
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-accent;
+  }
+  :target {
+    @apply scroll-mt-6;
+  }
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-[68rem] px-5 sm:px-8;
+}
+@utility measure {
+  max-width: 38rem;
+}
+@utility link {
+  @apply text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+}
+@utility title-1 {
+  font-size: clamp(2.25rem, 1.4rem + 3.8vw, 4rem);
+  line-height: 1.06;
+}
+@utility title-2 {
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  line-height: 1.15;
+}
+@utility button {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-accent bg-accent px-4 text-base font-medium text-on-accent hover:opacity-90 disabled:cursor-default disabled:opacity-40;
+}
+@utility button-quiet {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-line bg-surface px-4 text-base font-medium text-ink hover:border-ink disabled:cursor-default disabled:opacity-40;
+}
+
+@layer components {
+  .prose {
+    > :is(h2, h3, p, ul) {
+      max-width: 38rem;
+    }
+    > h2 {
+      @apply title-2 mt-16 mb-4;
+    }
+    > h3 {
+      @apply mt-10 mb-2 text-xl;
+    }
+    > p,
+    > ul {
+      @apply my-4;
+    }
+    > ul {
+      @apply list-disc pl-5;
+    }
+    > ul > li {
+      @apply my-2;
+    }
+    > p a {
+      @apply link;
+    }
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  :root {
+    color-scheme: light !important;
+  }
+  body {
+    font-size: 10.5pt;
+  }
+}
