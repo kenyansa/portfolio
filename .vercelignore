@@ -1,2 +1,9 @@
-# Local notes are not needed to build the site
+# Replaces .gitignore for Vercel uploads, so it repeats what matters
 /*.md
+/*.pdf
+.env*
+node_modules
+build
+.react-router
+test-results
+playwright-report
