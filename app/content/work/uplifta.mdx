@@ -1,0 +1,53 @@
+## The hard part
+
+A family must be recorded once, paid once, and paid to the right number.
+
+That has to hold when a field officer has no network for days, when a payment provider never answers, and when a service dies in the middle of a batch. Most of the work in Uplifta goes into those three cases.
+
+## One family, through the whole system
+
+<Journey />
+
+## Try the two hardest moments
+
+<DemoSection />
+
+## Decisions, and what they cost
+
+### Sync conflicts go to a person
+
+An officer can correct a record on the phone, and each correction names the revision it was made from. If the same record changed on two phones, neither change is overwritten. Both are kept, and a verifier decides.
+
+**Rejected:** letting the last change win. It is simpler, and it would silently discard what an officer wrote down in someone’s home.
+
+**The cost:** someone has to review each conflict.
+
+### Three apps, one component library
+
+Donors, staff and field officers have very different needs, so each has an app of their own. The three share brand tokens, the display of money and status badges, so an amount or a status looks the same wherever it appears.
+
+**Rejected:** a separate front end for each module. The split follows who is using it and on what device, not how the back end is divided.
+
+**The cost:** a change to a shared component has to be checked in all three.
+
+### A timeout is not a failure
+
+When a provider does not answer, the money may already have arrived. The payment is marked “Outcome unknown”, its funds stay reserved, and the system asks the provider about that exact attempt. Only a definite failure allows another try. If the answer never comes, a person takes over.
+
+**Rejected:** retrying on a timeout, which is how a family gets paid twice.
+
+**The cost:** some payments wait longer, and some need a person. [Read the decision record](https://github.com/kenyansa/uplifta/blob/main/docs/adr/0005-unknown-outcome-rule.md).
+
+### Kafka for what happened, RabbitMQ for what must happen next
+
+“This payment was confirmed” is a fact that many services read, in order, and may need to replay. “Send this payment” is an instruction for one worker, with delays, retries and a queue for each provider. Those are different jobs, so they use different brokers.
+
+**Rejected:** Kafka alone. It has no delay for a single message, so one slow payment could hold up those behind it.
+
+**The cost:** two brokers to run, watch and explain. [Read the decision record](https://github.com/kenyansa/uplifta/blob/main/docs/adr/0002-kafka-events-rabbitmq-commands.md).
+
+## Why thirteen services
+
+A part of the system becomes a service only when it holds data that others must not see, or when its failures must not spread. The code that calls a payment provider, for example, can look up a phone number at the moment of payment but cannot read national IDs. Exchange rates and eligibility rules pass neither test, so they stay inside other services.
+
+For a product without those risks, thirteen would be too many. One application with clear modules would be faster to build and easier to run. [Read the decision record](https://github.com/kenyansa/uplifta/blob/main/docs/adr/0001-service-boundaries.md).

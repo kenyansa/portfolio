@@ -1,0 +1,84 @@
+import type { MetaFunction } from "react-router";
+import { ExperienceList } from "../components/experience-list";
+import { pageMeta } from "../components/page-meta";
+import { TechnologyList } from "../components/technology-list";
+import { uplifta } from "../content/work/uplifta";
+import { profile } from "../data/profile";
+import { repositories } from "../data/technologies";
+
+export const meta: MetaFunction = () =>
+  pageMeta(
+    "CV | Justine Kenyansa, full-stack engineer",
+    "CV of Justine Kenyansa, a full-stack engineer in Nairobi, open to on-site and remote roles.",
+  );
+
+const contacts = [
+  profile.email && { label: profile.email, href: `mailto:${profile.email}` },
+  profile.linkedin && { label: profile.linkedin.replace("https://", ""), href: profile.linkedin },
+  { label: profile.github.replace("https://", ""), href: profile.github },
+].filter((contact) => contact !== null && contact !== "");
+
+export default function Cv() {
+  return (
+    <article className="page pt-10 sm:pt-16 print:pt-0">
+      <h1 className="title-1">{profile.name}</h1>
+      <p className="mt-3 text-xl">{profile.title}</p>
+      <p className="mt-1">
+        {profile.location}. {profile.availability}.
+      </p>
+      <ul className="mt-1 flex flex-wrap gap-x-6">
+        {contacts.map((contact) => (
+          <li key={contact.href}>
+            <a className="link inline-flex min-h-11 items-center" href={contact.href}>
+              {contact.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <section className="measure mt-10">
+        <h2 className="title-2">Summary</h2>
+        <p className="mt-3">
+          I build web and mobile products from the interface to the database, and care most about what they
+          do when a network, a provider or a service fails.
+        </p>
+      </section>
+
+      {profile.experience.length > 0 && (
+        <section className="mt-12">
+          <h2 className="title-2">Experience</h2>
+          <ExperienceList jobs={profile.experience} />
+        </section>
+      )}
+
+      <section className="measure mt-12">
+        <h2 className="title-2">Projects</h2>
+        <h3 className="mt-5 text-xl">
+          <a className="link" href={repositories.uplifta}>
+            Uplifta
+          </a>
+        </h3>
+        <p className="text-base text-muted">{uplifta.dates}. A demonstration on payment sandboxes.</p>
+        <p className="mt-2">{uplifta.summary}</p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>Three React apps, including one for field officers that works offline.</li>
+          <li>Thirteen TypeScript services around a double-entry ledger.</li>
+          <li>No double payments in tests that kill services in the middle of a batch.</li>
+        </ul>
+        <h3 className="mt-6 text-xl">
+          <a className="link" href={repositories.paydesk}>
+            PayDesk
+          </a>
+        </h3>
+        <p className="mt-2">
+          M-Pesa collection for businesses: a React portal, a React Native payer app and a Laravel API.
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="title-2">Technologies</h2>
+        <TechnologyList />
+      </section>
+    </article>
+  );
+}
