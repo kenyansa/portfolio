@@ -42,7 +42,7 @@ export default function Home() {
           I build products that stay correct when the network doesn’t, from the phone to the ledger.
         </h1>
         <p className="measure mt-6">
-          I’m {profile.name}, a full-stack engineer in {profile.location} working in TypeScript, React,
+          I’m {profile.name}, a senior full-stack engineer in {profile.location} working in TypeScript, React,
           Node.js and PostgreSQL. {profile.availability}.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -125,7 +125,7 @@ export default function Home() {
       {profile.experience.length > 0 && (
         <section className="mt-20 sm:mt-28">
           <h2 className="title-2">Experience</h2>
-          <ExperienceList jobs={profile.experience} />
+          <ExperienceList jobs={profile.experience} brief />
         </section>
       )}
     </div>

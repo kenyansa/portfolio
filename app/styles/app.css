@@ -136,7 +136,28 @@
   :root {
     color-scheme: light !important;
   }
+  @page {
+    margin: 16mm;
+  }
   body {
-    font-size: 10.5pt;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .text-base {
+    font-size: inherit !important;
+  }
+  h1 {
+    font-size: 22pt !important;
+  }
+  h2 {
+    font-size: 14pt !important;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt !important;
+    break-after: avoid;
+  }
+  .page {
+    padding: 0;
   }
 }

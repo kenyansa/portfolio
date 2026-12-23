@@ -14,7 +14,7 @@ export const meta: MetaFunction = () =>
 
 const contacts = [
   profile.email && { label: profile.email, href: `mailto:${profile.email}` },
-  profile.linkedin && { label: profile.linkedin.replace("https://", ""), href: profile.linkedin },
+  profile.linkedin && { label: profile.linkedin.replace("https://www.", ""), href: profile.linkedin },
   { label: profile.github.replace("https://", ""), href: profile.github },
 ].filter((contact) => contact !== null && contact !== "");
 
@@ -36,22 +36,27 @@ export default function Cv() {
         ))}
       </ul>
 
-      <section className="measure mt-10">
+      <button type="button" className="button no-print mt-4" onClick={() => window.print()}>
+        Print or save as PDF
+      </button>
+
+      <section className="measure mt-10 print:mt-6">
         <h2 className="title-2">Summary</h2>
         <p className="mt-3">
           I build web and mobile products from the interface to the database, and care most about what they
-          do when a network, a provider or a service fails.
+          do when a network, a provider or a service fails. I have more than five years of experience running
+          them in production, and I work with AI coding agents every day, guided by written specs and tests.
         </p>
       </section>
 
       {profile.experience.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-12 print:mt-6">
           <h2 className="title-2">Experience</h2>
           <ExperienceList jobs={profile.experience} />
         </section>
       )}
 
-      <section className="measure mt-12">
+      <section className="measure mt-12 print:mt-6">
         <h2 className="title-2">Projects</h2>
         <h3 className="mt-5 text-xl">
           <a className="link" href={repositories.uplifta}>
@@ -75,10 +80,24 @@ export default function Cv() {
         </p>
       </section>
 
-      <section className="mt-12">
+      <section className="mt-12 print:mt-6">
         <h2 className="title-2">Technologies</h2>
         <TechnologyList />
       </section>
+
+      {profile.education.length > 0 && (
+        <section className="mt-12 print:mt-6">
+          <h2 className="title-2">Education and certifications</h2>
+          <dl className="mt-6 grid gap-x-12 gap-y-4 sm:grid-cols-2 print:grid-cols-2">
+            {profile.education.map(({ name, detail }) => (
+              <div key={name}>
+                <dt className="font-medium">{name}</dt>
+                <dd className="text-muted">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
     </article>
   );
 }

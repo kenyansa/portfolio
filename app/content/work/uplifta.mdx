@@ -51,3 +51,9 @@ When a provider does not answer, the money may already have arrived. The payment
 A part of the system becomes a service only when it holds data that others must not see, or when its failures must not spread. The code that calls a payment provider, for example, can look up a phone number at the moment of payment but cannot read national IDs. Exchange rates and eligibility rules pass neither test, so they stay inside other services.
 
 For a product without those risks, thirteen would be too many. One application with clear modules would be faster to build and easier to run. [Read the decision record](https://github.com/kenyansa/uplifta/blob/main/docs/adr/0001-service-boundaries.md).
+
+## How I built it
+
+I directed Claude Code, an AI coding agent, from a written specification and fourteen decision records. The specification sets the rules for money, personal data and who may approve what, and the decision records give the reasons.
+
+Tests can pass while the code is wrong. So in the riskiest parts, such as payouts and the field app, bugs were planted on purpose to check that the tests caught them.
