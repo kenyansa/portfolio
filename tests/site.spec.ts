@@ -78,10 +78,36 @@ test("the header stays on one line", async ({ page }) => {
   expect((await page.getByRole("banner").boundingBox())?.height).toBeLessThan(80);
 });
 
+test("the home page weighs under 400 KB before scrolling", async ({ page }) => {
+  const sizes: Promise<number>[] = [];
+  page.on("requestfinished", (request) => {
+    sizes.push(request.sizes().then((size) => size.responseBodySize));
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const bytes = (await Promise.all(sizes)).reduce((total, size) => total + size, 0);
+  expect(bytes).toBeGreaterThan(100_000);
+  expect(bytes).toBeLessThan(400 * 1024);
+});
+
+test("the signal animation ends with the record in the ledger", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+  const record = await page.locator(".signal-record").boundingBox();
+  const line = await page.locator(".signal").boundingBox();
+  if (!record || !line) throw new Error("The signal is missing");
+  expect(record.x + record.width).toBeCloseTo(line.x + line.width, 0);
+});
+
 test("a chosen theme is kept", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Switch between light and dark" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.goto("/cv");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("the CV prints on two pages", async ({ page }) => {
+  await page.goto("/cv");
+  const pdf = (await page.pdf({ format: "A4", preferCSSPageSize: true })).toString("latin1");
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(2);
 });

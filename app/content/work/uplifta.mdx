@@ -14,6 +14,10 @@ That has to hold when a field officer has no network for days, when a payment pr
 
 ## Decisions, and what they cost
 
+<Decisions>
+
+<Decision>
+
 ### Sync conflicts go to a person
 
 An officer can correct a record on the phone, and each correction names the revision it was made from. If the same record changed on two phones, neither change is overwritten. Both are kept, and a verifier decides.
@@ -21,6 +25,10 @@ An officer can correct a record on the phone, and each correction names the revi
 **Rejected:** letting the last change win. It is simpler, and it would silently discard what an officer wrote down in someone’s home.
 
 **The cost:** someone has to review each conflict.
+
+</Decision>
+
+<Decision>
 
 ### Three apps, one component library
 
@@ -30,6 +38,10 @@ Donors, staff and field officers have very different needs, so each has an app o
 
 **The cost:** a change to a shared component has to be checked in all three.
 
+</Decision>
+
+<Decision>
+
 ### A timeout is not a failure
 
 When a provider does not answer, the money may already have arrived. The payment is marked “Outcome unknown”, its funds stay reserved, and the system asks the provider about that exact attempt. Only a definite failure allows another try. If the answer never comes, a person takes over.
@@ -38,6 +50,10 @@ When a provider does not answer, the money may already have arrived. The payment
 
 **The cost:** some payments wait longer, and some need a person. [Read the decision record](https://github.com/kenyansa/uplifta/blob/main/docs/adr/0005-unknown-outcome-rule.md).
 
+</Decision>
+
+<Decision>
+
 ### Kafka for what happened, RabbitMQ for what must happen next
 
 “This payment was confirmed” is a fact that many services read, in order, and may need to replay. “Send this payment” is an instruction for one worker, with delays, retries and a queue for each provider. Those are different jobs, so they use different brokers.
@@ -45,6 +61,10 @@ When a provider does not answer, the money may already have arrived. The payment
 **Rejected:** Kafka alone. It has no delay for a single message, so one slow payment could hold up those behind it.
 
 **The cost:** two brokers to run, watch and explain. [Read the decision record](https://github.com/kenyansa/uplifta/blob/main/docs/adr/0002-kafka-events-rabbitmq-commands.md).
+
+</Decision>
+
+</Decisions>
 
 ## Why thirteen services
 

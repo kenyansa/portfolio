@@ -2,22 +2,22 @@ import { Link } from "react-router";
 import { profile } from "../data/profile";
 import { CopyEmail } from "./copy-email";
 
-const item = "link inline-flex min-h-11 items-center";
+const item = "link-band inline-flex min-h-11 items-center";
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="no-print mt-24 border-t border-line">
-      <div className="page py-12">
-        <h2 className="title-2">Get in touch</h2>
-        <p className="mt-3">
+    <footer id="contact" className="no-print mt-28 band">
+      <div className="page py-16 sm:py-24">
+        <h2 className="title-1">Let’s talk</h2>
+        <p className="mt-5 text-on-band-soft">
           {profile.availability}, based in {profile.location}.
         </p>
-        <ul className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
-          {profile.email && (
-            <li>
-              <CopyEmail email={profile.email} />
-            </li>
-          )}
+        {profile.email && (
+          <div className="mt-8">
+            <CopyEmail email={profile.email} />
+          </div>
+        )}
+        <ul className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-1">
           {profile.linkedin && (
             <li>
               <a className={item} href={profile.linkedin}>

@@ -7,14 +7,14 @@ export const meta: MetaFunction = () => [
 
 export default function NotFound() {
   return (
-    <div className="page py-24">
-      <h1 className="title-1">This page does not exist</h1>
+    <div className="band">
+      <div className="page py-24 sm:py-36"><h1 className="title-1">This page does not exist</h1>
       <p className="mt-6">
         The link may be old or mistyped.{" "}
-        <Link className="link" to="/">
+        <Link className="link-band" to="/">
           Go to the home page
         </Link>
-      </p>
+      </p></div>
     </div>
   );
 }

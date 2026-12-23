@@ -13,11 +13,11 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <span className="flex flex-wrap items-center gap-3">
-      <a className="link inline-flex min-h-11 items-center" href={`mailto:${email}`}>
+    <span className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a className="link-band inline-flex min-h-11 items-center text-xl font-semibold tracking-tight sm:text-4xl" href={`mailto:${email}`}>
         {email}
       </a>
-      <button type="button" className="button-quiet" onClick={copy}>
+      <button type="button" className="button-band cursor-pointer" onClick={copy}>
         Copy
       </button>
       <output>{message}</output>

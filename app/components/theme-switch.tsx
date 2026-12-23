@@ -18,7 +18,7 @@ export function ThemeSwitch() {
       type="button"
       onClick={switchTheme}
       aria-label="Switch between light and dark"
-      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-md hover:bg-line"
+      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-md hover:bg-on-band/15"
     >
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
         <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />

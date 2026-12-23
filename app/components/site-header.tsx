@@ -6,7 +6,8 @@ const item = "inline-flex min-h-11 min-w-11 items-center justify-center hover:un
 
 export function SiteHeader() {
   return (
-    <header className="page no-print flex items-center justify-between gap-x-2 py-3 text-base">
+    <header className="band no-print">
+      <div className="page flex items-center justify-between gap-x-2 py-3 text-base">
       <Link to="/" prefetch="intent" viewTransition className={`${item} font-semibold`}>
         {profile.name}
       </Link>
@@ -19,6 +20,7 @@ export function SiteHeader() {
         </Link>
         <ThemeSwitch />
       </nav>
+      </div>
     </header>
   );
 }

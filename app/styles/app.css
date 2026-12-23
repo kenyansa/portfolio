@@ -32,6 +32,13 @@
   --color-line: light-dark(#d3d9dc, #2d353a);
   --color-accent: light-dark(#1f4fd8, #8fb0ff);
   --color-on-accent: light-dark(#ffffff, #0f1214);
+  --color-band: light-dark(#1f4fd8, #1a3c9f);
+  --color-on-band: #ffffff;
+  --color-on-band-soft: #dfe7ff;
+  --color-highlight: #ffc94a;
+  --color-on-highlight: #14181b;
+  --color-tint: light-dark(#e3eaff, #151d38);
+  --color-paydesk: light-dark(#d9f0e5, #12342a);
   --color-ok: light-dark(#17693a, #7fd6a0);
   --color-warn: light-dark(#855000, #f0be6b);
   --color-bad: light-dark(#b3261e, #ff9a92);
@@ -58,13 +65,24 @@
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-accent;
   }
+  /* A project's page takes on that project's own colours. */
+  body:has([data-brand="uplifta"]) {
+    --color-band: #123c35;
+    --color-on-band-soft: #d3e2db;
+    --color-highlight: #d7f36a;
+    --color-accent: light-dark(#1a6b48, #a9dcc0);
+    --color-tint: light-dark(#e2ecdf, #14251f);
+  }
+  .band :focus-visible {
+    @apply outline-on-band;
+  }
   :target {
     @apply scroll-mt-6;
   }
 }
 
 @utility page {
-  @apply mx-auto w-full max-w-[68rem] px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
 }
 @utility measure {
   max-width: 38rem;
@@ -72,19 +90,39 @@
 @utility link {
   @apply text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
 }
+@utility title-0 {
+  font-size: clamp(2.625rem, 1.1rem + 6.6vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
 @utility title-1 {
-  font-size: clamp(2.25rem, 1.4rem + 3.8vw, 4rem);
-  line-height: 1.06;
+  font-size: clamp(2.5rem, 1.4rem + 4.8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 @utility title-2 {
-  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
-  line-height: 1.15;
+  font-size: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+@utility band {
+  @apply bg-band text-on-band;
 }
 @utility button {
   @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-accent bg-accent px-4 text-base font-medium text-on-accent hover:opacity-90 disabled:cursor-default disabled:opacity-40;
 }
 @utility button-quiet {
   @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-line bg-surface px-4 text-base font-medium text-ink hover:border-ink disabled:cursor-default disabled:opacity-40;
+}
+
+@utility button-band {
+  @apply inline-flex min-h-12 items-center justify-center rounded-md bg-highlight px-5 text-base font-semibold text-on-highlight hover:opacity-90;
+}
+@utility button-band-quiet {
+  @apply inline-flex min-h-12 items-center justify-center rounded-md border border-on-band/50 px-5 text-base font-medium text-on-band hover:border-on-band;
+}
+@utility link-band {
+  @apply text-on-band underline decoration-1 underline-offset-4 hover:decoration-2;
 }
 
 @layer components {
@@ -108,9 +146,68 @@
     > ul > li {
       @apply my-2;
     }
-    > p a {
+    > p a,
+    article p a {
       @apply link;
     }
+    article h3 {
+      @apply mb-3 text-2xl;
+    }
+    article p {
+      @apply mt-3;
+    }
+  }
+}
+
+/* The hero's signal: a record sets out, the connection drops, it is sent again and arrives. */
+@layer components {
+  .signal {
+    container-type: inline-size;
+  }
+  .signal-record {
+    transform: translateX(calc(100cqw - 100%));
+    animation: signal-record 4.6s 0.5s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+  }
+  .signal-gap {
+    animation: signal-gap 4.6s 0.5s linear backwards;
+  }
+  .screens-rise {
+    animation: screens-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+@keyframes signal-record {
+  0% {
+    transform: translateX(0);
+  }
+  26%,
+  42% {
+    transform: translateX(calc(50cqw - 50%));
+  }
+  58%,
+  66% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}
+@keyframes signal-gap {
+  0%,
+  18% {
+    transform: scaleX(0);
+  }
+  26%,
+  60% {
+    transform: scaleX(1);
+  }
+  70%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes screens-rise {
+  from {
+    transform: translateY(2.5rem);
   }
 }
 
@@ -135,6 +232,9 @@
   }
   :root {
     color-scheme: light !important;
+    --color-band: #ffffff;
+    --color-on-band: #14181b;
+    --color-on-band-soft: #14181b;
   }
   @page {
     margin: 16mm;
@@ -156,6 +256,9 @@
   h3 {
     font-size: 11pt !important;
     break-after: avoid;
+  }
+  .leading-snug {
+    line-height: inherit !important;
   }
   .page {
     padding: 0;

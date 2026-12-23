@@ -20,7 +20,9 @@ const contacts = [
 
 export default function Cv() {
   return (
-    <article className="page pt-10 sm:pt-16 print:pt-0">
+    <article>
+      <header className="band">
+        <div className="page pt-10 pb-14 sm:pt-16 sm:pb-20 print:p-0">
       <h1 className="title-1">{profile.name}</h1>
       <p className="mt-3 text-xl">{profile.title}</p>
       <p className="mt-1">
@@ -29,16 +31,20 @@ export default function Cv() {
       <ul className="mt-1 flex flex-wrap gap-x-6">
         {contacts.map((contact) => (
           <li key={contact.href}>
-            <a className="link inline-flex min-h-11 items-center" href={contact.href}>
+            <a className="link-band inline-flex min-h-11 items-center print:min-h-0" href={contact.href}>
               {contact.label}
             </a>
           </li>
         ))}
       </ul>
 
-      <button type="button" className="button no-print mt-4" onClick={() => window.print()}>
+      <button type="button" className="button-band no-print mt-5 cursor-pointer" onClick={() => window.print()}>
         Print or save as PDF
       </button>
+        </div>
+      </header>
+
+      <div className="page">
 
       <section className="measure mt-10 print:mt-6">
         <h2 className="title-2">Summary</h2>
@@ -88,9 +94,9 @@ export default function Cv() {
       {profile.education.length > 0 && (
         <section className="mt-12 print:mt-6">
           <h2 className="title-2">Education and certifications</h2>
-          <dl className="mt-6 grid gap-x-12 gap-y-4 sm:grid-cols-2 print:grid-cols-2">
+          <dl className="mt-6 grid gap-x-12 gap-y-4 print:mt-2 print:gap-y-2 sm:grid-cols-2 print:grid-cols-2">
             {profile.education.map(({ name, detail }) => (
-              <div key={name}>
+              <div key={name} className="break-inside-avoid">
                 <dt className="font-medium">{name}</dt>
                 <dd className="text-muted">{detail}</dd>
               </div>
@@ -98,6 +104,7 @@ export default function Cv() {
           </dl>
         </section>
       )}
+      </div>
     </article>
   );
 }

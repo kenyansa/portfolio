@@ -62,7 +62,7 @@ export function DemoSection() {
   }, []);
 
   return (
-    <div className="no-print mt-8">
+    <div className="no-print mt-8 -mx-3 rounded-2xl bg-tint p-3 sm:mx-0 sm:p-6">
       <div ref={area} data-demo className="grid gap-4 lg:grid-cols-2">
         {near ? (
           <Suspense fallback={<Diagram />}>
@@ -72,7 +72,7 @@ export function DemoSection() {
           <Diagram />
         )}
       </div>
-      <p className="mt-3 text-base text-muted">
+      <p className="mt-4 px-1 text-base">
         A simplified model with made-up families. It runs in your browser and sends nothing.
       </p>
     </div>
