@@ -40,6 +40,12 @@ createServer(async (request, response) => {
   } catch {
     // A malformed address is answered like an unknown one.
   }
+  if (pathname === "/api/visits") {
+    // The host runs api/visits.mjs here. Without its database, this is what it answers.
+    response.writeHead(200, { "content-type": "application/json" });
+    response.end('{"visits":null}');
+    return;
+  }
   const found = await find(pathname);
   const file = found?.file ?? "404.html";
   const body = found?.body ?? (await readFile(`${root}/404.html`));

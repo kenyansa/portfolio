@@ -6,6 +6,8 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "types": ["node", "vite/client", "mdx"],
+    "allowJs": true,
+    "checkJs": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "verbatimModuleSyntax": true,
@@ -13,5 +15,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["app", "tests", "*.ts"]
+  "include": ["api", "app", "tests", "*.ts"]
 }

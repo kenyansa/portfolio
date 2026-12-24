@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { profile } from "../data/profile";
 import { CopyEmail } from "./copy-email";
+import { VisitCount } from "./visit-count";
 
 const item = "link-band inline-flex min-h-11 items-center";
 
@@ -36,6 +37,7 @@ export function SiteFooter() {
             </Link>
           </li>
         </ul>
+        <VisitCount />
       </div>
     </footer>
   );

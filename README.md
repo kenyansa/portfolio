@@ -2,7 +2,7 @@
 
 The personal site of Justine Kenyansa, a full-stack engineer in Nairobi.
 
-React, React Router, TypeScript and Tailwind CSS. Every page is built ahead of time as HTML, so there is no server to run.
+React, React Router, TypeScript and Tailwind CSS. Every page is built ahead of time as HTML, so there is no server to run. The one exception is a small Vercel function that counts visits.
 
 ## Run it
 
@@ -32,4 +32,5 @@ The browser tests need `npx playwright install --only-shell chromium` once. CI a
 - `app/data/pages.ts`: the pages to build. Add a new page here and in `app/routes.ts`.
 - `app/content/work/`: the case studies.
 - `app/features/demo/`: the interactive demo. `model.ts` holds all of its logic.
+- `api/visits.mjs`: counts visits, using an Upstash Redis database connected to the Vercel project. The footer shows the number from 100 up, and nothing if the database is missing.
 - `scripts/postbuild.mjs`: adds a content security policy to each page, with inline scripts allowed by hash.
